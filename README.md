@@ -1,18 +1,30 @@
 # MiniBlog API
 
-API REST con Node.js, Express y PostgreSQL para autores (authors) y publicaciones (posts).
+API REST construida con **Node.js**, **Express** y **PostgreSQL** para gestionar autores y publicaciones de un blog.
 
-## Requisitos
-- Node.js 18+
-- PostgreSQL local o remoto
+## Stack tecnológico
 
-## Configuración
-1. Instalar dependencias: npm install
-2. Comprobar el archivo .env en la raíz con DATABASE_URL (ya creado).
-3. Crear la base de datos miniblog_db y aplicar sql/schema.sql.
-4. Arrancar el servidor: node src/app.js
+- **Runtime:** Node.js (CommonJS, runner nativo `node:test`)
+- **Framework HTTP:** Express (`^5.3.0`)
+- **Base de datos:** PostgreSQL (`pg` `^8.23.1`)
+- **Variables de entorno:** `dotenv` (`^18.0.10`)
 
-## Endpoints
-- GET /health
-- GET, POST, PUT, DELETE /authors y /authors/:id
-- GET, POST, PUT, DELETE /posts y /posts/:id (filtros: ?author_id= y ?published=true|false)
+## Estructura del proyecto
+
+```text
+miniblog-api/
+├── docs/
+├── sql/
+├── src/
+│   ├── routes/
+│   │   ├── authors.js
+│   │   └── posts.js
+│   ├── app.js
+│   └── db.js
+├── test/
+│   └── api.test.js
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
